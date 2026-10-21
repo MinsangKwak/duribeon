@@ -107,7 +107,7 @@ button.primary { background: var(--hot); color: #1a0d07; font-weight: 700; font-
       <h1>두리번 서바이버</h1>
       <span class="coins">보유 <span id="bank">0</span>코인</span>
     </div>
-    <p>길에서 찍은 소화전에서 태어난 몬스터로 10분을 버티세요. 공격은 자동이고, 움직이기만 하면 됩니다.</p>
+    <p>집에서 깨어난 사물 몬스터로 쓰레기가 몰려오는 도시에서 10분을 버티세요. 공격은 자동이고, 움직이기만 하면 됩니다.</p>
 
     <h3>1 · 몬스터 고르기</h3>
     <div class="grid3" id="mons"></div>
@@ -165,10 +165,11 @@ const SLOT_WEAPON = 3;
 const SLOT_PASSIVE = 3;
 const SAVE_KEY = 'duribeon_survivor_v1';
 
+// 시작 몬스터는 집 안 사물이다. 길에서 보이는 도시 사물은 사진으로 모으는 목표로 남긴다
 const MONSTERS = [
-  { id: 'water', name: '퐁퐁이', type: '물', color: 'var(--water)', weapon: 'stream', img: 'sprites/water.png' },
-  { id: 'fire', name: '화끈이', type: '불', color: 'var(--fire)', weapon: 'aura', img: 'sprites/fire.png' },
-  { id: 'elec', name: '찌릿이', type: '전기', color: 'var(--elec)', weapon: 'bolt', img: 'sprites/elec.png' },
+  { id: 'kettle', name: '보글이', thing: '주전자', type: '물', color: 'var(--water)', weapon: 'stream', img: 'sprites/kettle.png' },
+  { id: 'toaster', name: '바삭이', thing: '토스터', type: '불', color: 'var(--fire)', weapon: 'aura', img: 'sprites/toaster.png' },
+  { id: 'bulb', name: '반짝이', thing: '전구', type: '전기', color: 'var(--elec)', weapon: 'bolt', img: 'sprites/bulb.png' },
 ];
 
 // 레벨 2~8에서 오르는 것. 한 번에 한 가지씩, 종류를 바꿔 가며 오른다
@@ -334,7 +335,7 @@ function renderLobby() {
     b.setAttribute('aria-pressed', String(m === pick));
     const img = document.createElement('img'); img.src = m.img; img.alt = '';
     const name = document.createElement('b'); name.textContent = m.name;
-    const chip = document.createElement('span'); chip.className = 'chip'; chip.style.color = m.color; chip.textContent = `${m.type} · ${WEAPONS[m.weapon].name}`;
+    const chip = document.createElement('span'); chip.className = 'chip'; chip.style.color = m.color; chip.textContent = `${m.thing} · ${m.type} · ${WEAPONS[m.weapon].name}`;
     b.append(img, name, chip);
     b.addEventListener('click', () => { pick = m; renderLobby(); });
     return b;
