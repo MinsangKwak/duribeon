@@ -1,6 +1,28 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Partner } from './Partner';
 
+// 판별 모델 코드는 무거워서 기술 검증 화면에 들어갈 때만 받는다
+const Lab = lazy(() => import('./lab/Lab').then((m) => ({ default: m.Lab })));
+
+const useHash = () => {
+  const [hash, setHash] = useState(() => location.hash);
+  useEffect(() => {
+    const on = () => setHash(location.hash);
+    addEventListener('hashchange', on);
+    return () => removeEventListener('hashchange', on);
+  }, []);
+  return hash;
+};
+
 export function App() {
+  const hash = useHash();
+  if (hash.startsWith('#/lab')) {
+    return (
+      <Suspense fallback={<main className="page"><p className="lead">불러오는 중…</p></main>}>
+        <Lab />
+      </Suspense>
+    );
+  }
   return (
     <main className="page">
       <section className="hero">
@@ -17,6 +39,9 @@ export function App() {
           <li>만나기: 친구와 휴대폰을 맞대면 인연 카드를 나눠요</li>
         </ol>
       </section>
+      <a className="btn primary cta" href="#/lab">
+        카메라 판별 먼저 해 보기
+      </a>
     </main>
   );
 }

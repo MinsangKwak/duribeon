@@ -1,0 +1,1561 @@
+{
+ "date": "2026-10-21",
+ "images": 540,
+ "results": [
+  {
+   "model": "Xenova/mobileclip_s0",
+   "dtype": "q8",
+   "sizeMB": 11.3,
+   "msPerImage": 91,
+   "n": 500,
+   "top1": 0.4,
+   "top3": 4,
+   "familyTop1": 0.4,
+   "byGroup": {
+    "flower": {
+     "n": 210,
+     "top1": 0.5,
+     "top3": 5.7
+    },
+    "tree": {
+     "n": 90,
+     "top1": 0,
+     "top3": 3.3
+    },
+    "object": {
+     "n": 200,
+     "top1": 0.5,
+     "top3": 2.5
+    }
+   },
+   "personRejected": 70,
+   "inCatToOther": 69.4,
+   "thresholds": [
+    {
+     "t": 0.2,
+     "confidentCorrect": 0.4,
+     "confidentWrong": 98,
+     "unknownHeld": 80
+    },
+    {
+     "t": 0.3,
+     "confidentCorrect": 0.2,
+     "confidentWrong": 81.6,
+     "unknownHeld": 86.7
+    },
+    {
+     "t": 0.4,
+     "confidentCorrect": 0,
+     "confidentWrong": 57.8,
+     "unknownHeld": 86.7
+    },
+    {
+     "t": 0.5,
+     "confidentCorrect": 0,
+     "confidentWrong": 37.2,
+     "unknownHeld": 90
+    }
+   ],
+   "confusions": [
+    [
+     "tulip→person",
+     9
+    ],
+    [
+     "bicycle→person",
+     8
+    ],
+    [
+     "metasequoia→person",
+     8
+    ],
+    [
+     "manhole→person",
+     7
+    ],
+    [
+     "umbrella→person",
+     7
+    ],
+    [
+     "shop_sign→person",
+     7
+    ],
+    [
+     "dandelion→person",
+     7
+    ],
+    [
+     "pine→person",
+     7
+    ],
+    [
+     "fire_hydrant→person",
+     6
+    ],
+    [
+     "stop_sign→person",
+     6
+    ],
+    [
+     "kick_scooter→person",
+     6
+    ],
+    [
+     "forsythia→person",
+     6
+    ]
+   ],
+   "perCat": {
+    "forsythia": {
+     "top1": 0,
+     "top3": 0
+    },
+    "korean_azalea": {
+     "top1": 0,
+     "top3": 0
+    },
+    "royal_azalea": {
+     "top1": 0,
+     "top3": 0
+    },
+    "cherry_blossom": {
+     "top1": 0,
+     "top3": 0
+    },
+    "magnolia": {
+     "top1": 0,
+     "top3": 0
+    },
+    "rose": {
+     "top1": 0,
+     "top3": 0
+    },
+    "sunflower": {
+     "top1": 0,
+     "top3": 50
+    },
+    "cosmos": {
+     "top1": 0,
+     "top3": 0
+    },
+    "dandelion": {
+     "top1": 0,
+     "top3": 10
+    },
+    "chrysanthemum": {
+     "top1": 0,
+     "top3": 0
+    },
+    "hydrangea": {
+     "top1": 0,
+     "top3": 0
+    },
+    "tulip": {
+     "top1": 0,
+     "top3": 0
+    },
+    "rose_of_sharon": {
+     "top1": 0,
+     "top3": 0
+    },
+    "camellia": {
+     "top1": 0,
+     "top3": 0
+    },
+    "plum_blossom": {
+     "top1": 0,
+     "top3": 0
+    },
+    "cornelian_cherry": {
+     "top1": 0,
+     "top3": 0
+    },
+    "lilac": {
+     "top1": 0,
+     "top3": 0
+    },
+    "morning_glory": {
+     "top1": 0,
+     "top3": 0
+    },
+    "white_clover": {
+     "top1": 0,
+     "top3": 0
+    },
+    "lotus": {
+     "top1": 10,
+     "top3": 60
+    },
+    "trumpet_creeper": {
+     "top1": 0,
+     "top3": 0
+    },
+    "ginkgo": {
+     "top1": 0,
+     "top3": 0
+    },
+    "maple": {
+     "top1": 0,
+     "top3": 0
+    },
+    "pine": {
+     "top1": 0,
+     "top3": 10
+    },
+    "metasequoia": {
+     "top1": 0,
+     "top3": 0
+    },
+    "plane_tree": {
+     "top1": 0,
+     "top3": 0
+    },
+    "bamboo": {
+     "top1": 0,
+     "top3": 20
+    },
+    "fringe_tree": {
+     "top1": 0,
+     "top3": 0
+    },
+    "crape_myrtle": {
+     "top1": 0,
+     "top3": 0
+    },
+    "foxtail": {
+     "top1": 0,
+     "top3": 0
+    },
+    "traffic_light": {
+     "top1": 10,
+     "top3": 20
+    },
+    "crosswalk": {
+     "top1": 0,
+     "top3": 0
+    },
+    "fire_hydrant": {
+     "top1": 0,
+     "top3": 0
+    },
+    "mailbox": {
+     "top1": 0,
+     "top3": 0
+    },
+    "bicycle": {
+     "top1": 0,
+     "top3": 0
+    },
+    "bus_stop": {
+     "top1": 0,
+     "top3": 0
+    },
+    "manhole": {
+     "top1": 0,
+     "top3": 0
+    },
+    "bench": {
+     "top1": 0,
+     "top3": 0
+    },
+    "street_lamp": {
+     "top1": 0,
+     "top3": 0
+    },
+    "vending_machine": {
+     "top1": 0,
+     "top3": 0
+    },
+    "stop_sign": {
+     "top1": 0,
+     "top3": 0
+    },
+    "kick_scooter": {
+     "top1": 0,
+     "top3": 0
+    },
+    "phone_booth": {
+     "top1": 0,
+     "top3": 0
+    },
+    "traffic_cone": {
+     "top1": 0,
+     "top3": 0
+    },
+    "trash_can": {
+     "top1": 0,
+     "top3": 0
+    },
+    "umbrella": {
+     "top1": 0,
+     "top3": 30
+    },
+    "fire_extinguisher": {
+     "top1": 0,
+     "top3": 0
+    },
+    "cctv": {
+     "top1": 0,
+     "top3": 0
+    },
+    "road_sign": {
+     "top1": 0,
+     "top3": 0
+    },
+    "shop_sign": {
+     "top1": 0,
+     "top3": 0
+    }
+   }
+  },
+  {
+   "model": "Xenova/mobileclip_s0",
+   "dtype": "fp32",
+   "sizeMB": 43.4,
+   "msPerImage": 28,
+   "n": 500,
+   "top1": 68,
+   "top3": 82.2,
+   "familyTop1": 69.2,
+   "byGroup": {
+    "flower": {
+     "n": 210,
+     "top1": 62.9,
+     "top3": 78.6
+    },
+    "tree": {
+     "n": 90,
+     "top1": 65.6,
+     "top3": 75.6
+    },
+    "object": {
+     "n": 200,
+     "top1": 74.5,
+     "top3": 89
+    }
+   },
+   "personRejected": 50,
+   "personBlocked": 80,
+   "personLeaks": [
+    "x_person/0.jpg→cctv 80%",
+    "x_person/6.jpg→vending_machine 67%"
+   ],
+   "inCatToOther": 4.2,
+   "thresholds": [
+    {
+     "t": 0.2,
+     "confidentCorrect": 68,
+     "confidentWrong": 32,
+     "unknownHeld": 73.3
+    },
+    {
+     "t": 0.3,
+     "confidentCorrect": 68,
+     "confidentWrong": 30.2,
+     "unknownHeld": 76.7
+    },
+    {
+     "t": 0.4,
+     "confidentCorrect": 67.4,
+     "confidentWrong": 27,
+     "unknownHeld": 80
+    },
+    {
+     "t": 0.5,
+     "confidentCorrect": 65.6,
+     "confidentWrong": 22.6,
+     "unknownHeld": 86.7
+    }
+   ],
+   "confusions": [
+    [
+     "royal_azalea→korean_azalea",
+     4
+    ],
+    [
+     "rose→rose_of_sharon",
+     4
+    ],
+    [
+     "fringe_tree→white_clover",
+     3
+    ],
+    [
+     "trumpet_creeper→rose_of_sharon",
+     3
+    ],
+    [
+     "mailbox→phone_booth",
+     2
+    ],
+    [
+     "bicycle→bus_stop",
+     2
+    ],
+    [
+     "bus_stop→o_building",
+     2
+    ],
+    [
+     "phone_booth→mailbox",
+     2
+    ],
+    [
+     "traffic_cone→o_building",
+     2
+    ],
+    [
+     "trash_can→shop_sign",
+     2
+    ],
+    [
+     "trash_can→traffic_light",
+     2
+    ],
+    [
+     "fire_extinguisher→o_building",
+     2
+    ]
+   ],
+   "perCat": {
+    "forsythia": {
+     "top1": 80,
+     "top3": 100
+    },
+    "korean_azalea": {
+     "top1": 30,
+     "top3": 40
+    },
+    "royal_azalea": {
+     "top1": 0,
+     "top3": 50
+    },
+    "cherry_blossom": {
+     "top1": 40,
+     "top3": 60
+    },
+    "magnolia": {
+     "top1": 70,
+     "top3": 70
+    },
+    "rose": {
+     "top1": 0,
+     "top3": 30
+    },
+    "sunflower": {
+     "top1": 90,
+     "top3": 90
+    },
+    "cosmos": {
+     "top1": 100,
+     "top3": 100
+    },
+    "dandelion": {
+     "top1": 60,
+     "top3": 90
+    },
+    "chrysanthemum": {
+     "top1": 20,
+     "top3": 50
+    },
+    "hydrangea": {
+     "top1": 90,
+     "top3": 100
+    },
+    "tulip": {
+     "top1": 60,
+     "top3": 100
+    },
+    "rose_of_sharon": {
+     "top1": 80,
+     "top3": 90
+    },
+    "camellia": {
+     "top1": 70,
+     "top3": 80
+    },
+    "plum_blossom": {
+     "top1": 60,
+     "top3": 70
+    },
+    "cornelian_cherry": {
+     "top1": 50,
+     "top3": 60
+    },
+    "lilac": {
+     "top1": 90,
+     "top3": 90
+    },
+    "morning_glory": {
+     "top1": 90,
+     "top3": 100
+    },
+    "white_clover": {
+     "top1": 100,
+     "top3": 100
+    },
+    "lotus": {
+     "top1": 80,
+     "top3": 90
+    },
+    "trumpet_creeper": {
+     "top1": 60,
+     "top3": 90
+    },
+    "ginkgo": {
+     "top1": 40,
+     "top3": 40
+    },
+    "maple": {
+     "top1": 80,
+     "top3": 100
+    },
+    "pine": {
+     "top1": 90,
+     "top3": 100
+    },
+    "metasequoia": {
+     "top1": 90,
+     "top3": 90
+    },
+    "plane_tree": {
+     "top1": 50,
+     "top3": 60
+    },
+    "bamboo": {
+     "top1": 90,
+     "top3": 100
+    },
+    "fringe_tree": {
+     "top1": 20,
+     "top3": 40
+    },
+    "crape_myrtle": {
+     "top1": 40,
+     "top3": 60
+    },
+    "foxtail": {
+     "top1": 90,
+     "top3": 90
+    },
+    "traffic_light": {
+     "top1": 70,
+     "top3": 100
+    },
+    "crosswalk": {
+     "top1": 70,
+     "top3": 80
+    },
+    "fire_hydrant": {
+     "top1": 70,
+     "top3": 80
+    },
+    "mailbox": {
+     "top1": 80,
+     "top3": 100
+    },
+    "bicycle": {
+     "top1": 80,
+     "top3": 100
+    },
+    "bus_stop": {
+     "top1": 70,
+     "top3": 100
+    },
+    "manhole": {
+     "top1": 90,
+     "top3": 100
+    },
+    "bench": {
+     "top1": 100,
+     "top3": 100
+    },
+    "street_lamp": {
+     "top1": 50,
+     "top3": 70
+    },
+    "vending_machine": {
+     "top1": 90,
+     "top3": 100
+    },
+    "stop_sign": {
+     "top1": 100,
+     "top3": 100
+    },
+    "kick_scooter": {
+     "top1": 70,
+     "top3": 90
+    },
+    "phone_booth": {
+     "top1": 60,
+     "top3": 90
+    },
+    "traffic_cone": {
+     "top1": 70,
+     "top3": 80
+    },
+    "trash_can": {
+     "top1": 40,
+     "top3": 70
+    },
+    "umbrella": {
+     "top1": 90,
+     "top3": 90
+    },
+    "fire_extinguisher": {
+     "top1": 60,
+     "top3": 60
+    },
+    "cctv": {
+     "top1": 70,
+     "top3": 90
+    },
+    "road_sign": {
+     "top1": 80,
+     "top3": 90
+    },
+    "shop_sign": {
+     "top1": 80,
+     "top3": 90
+    }
+   }
+  },
+  {
+   "model": "Xenova/mobileclip_s0",
+   "dtype": "fp16",
+   "sizeMB": 21.8,
+   "msPerImage": 31,
+   "n": 500,
+   "top1": 68.2,
+   "top3": 82.4,
+   "familyTop1": 69.4,
+   "byGroup": {
+    "flower": {
+     "n": 210,
+     "top1": 62.9,
+     "top3": 78.6
+    },
+    "tree": {
+     "n": 90,
+     "top1": 65.6,
+     "top3": 75.6
+    },
+    "object": {
+     "n": 200,
+     "top1": 75,
+     "top3": 89.5
+    }
+   },
+   "personRejected": 50,
+   "personBlocked": 80,
+   "personLeaks": [
+    "x_person/0.jpg→cctv 80%",
+    "x_person/6.jpg→vending_machine 67%"
+   ],
+   "inCatToOther": 4.2,
+   "thresholds": [
+    {
+     "t": 0.2,
+     "confidentCorrect": 68.2,
+     "confidentWrong": 31.8,
+     "unknownHeld": 73.3
+    },
+    {
+     "t": 0.3,
+     "confidentCorrect": 68.2,
+     "confidentWrong": 30,
+     "unknownHeld": 76.7
+    },
+    {
+     "t": 0.4,
+     "confidentCorrect": 67.6,
+     "confidentWrong": 27,
+     "unknownHeld": 80
+    },
+    {
+     "t": 0.5,
+     "confidentCorrect": 65.6,
+     "confidentWrong": 22.6,
+     "unknownHeld": 86.7
+    }
+   ],
+   "confusions": [
+    [
+     "royal_azalea→korean_azalea",
+     4
+    ],
+    [
+     "rose→rose_of_sharon",
+     4
+    ],
+    [
+     "fringe_tree→white_clover",
+     3
+    ],
+    [
+     "trumpet_creeper→rose_of_sharon",
+     3
+    ],
+    [
+     "mailbox→phone_booth",
+     2
+    ],
+    [
+     "bicycle→bus_stop",
+     2
+    ],
+    [
+     "bus_stop→o_building",
+     2
+    ],
+    [
+     "phone_booth→mailbox",
+     2
+    ],
+    [
+     "traffic_cone→o_building",
+     2
+    ],
+    [
+     "trash_can→shop_sign",
+     2
+    ],
+    [
+     "trash_can→traffic_light",
+     2
+    ],
+    [
+     "fire_extinguisher→o_building",
+     2
+    ]
+   ],
+   "perCat": {
+    "forsythia": {
+     "top1": 80,
+     "top3": 100
+    },
+    "korean_azalea": {
+     "top1": 30,
+     "top3": 40
+    },
+    "royal_azalea": {
+     "top1": 0,
+     "top3": 50
+    },
+    "cherry_blossom": {
+     "top1": 40,
+     "top3": 60
+    },
+    "magnolia": {
+     "top1": 70,
+     "top3": 70
+    },
+    "rose": {
+     "top1": 0,
+     "top3": 30
+    },
+    "sunflower": {
+     "top1": 90,
+     "top3": 90
+    },
+    "cosmos": {
+     "top1": 100,
+     "top3": 100
+    },
+    "dandelion": {
+     "top1": 60,
+     "top3": 90
+    },
+    "chrysanthemum": {
+     "top1": 20,
+     "top3": 50
+    },
+    "hydrangea": {
+     "top1": 90,
+     "top3": 100
+    },
+    "tulip": {
+     "top1": 60,
+     "top3": 100
+    },
+    "rose_of_sharon": {
+     "top1": 80,
+     "top3": 90
+    },
+    "camellia": {
+     "top1": 70,
+     "top3": 80
+    },
+    "plum_blossom": {
+     "top1": 60,
+     "top3": 70
+    },
+    "cornelian_cherry": {
+     "top1": 50,
+     "top3": 60
+    },
+    "lilac": {
+     "top1": 90,
+     "top3": 90
+    },
+    "morning_glory": {
+     "top1": 90,
+     "top3": 100
+    },
+    "white_clover": {
+     "top1": 100,
+     "top3": 100
+    },
+    "lotus": {
+     "top1": 80,
+     "top3": 90
+    },
+    "trumpet_creeper": {
+     "top1": 60,
+     "top3": 90
+    },
+    "ginkgo": {
+     "top1": 40,
+     "top3": 40
+    },
+    "maple": {
+     "top1": 80,
+     "top3": 100
+    },
+    "pine": {
+     "top1": 90,
+     "top3": 100
+    },
+    "metasequoia": {
+     "top1": 90,
+     "top3": 90
+    },
+    "plane_tree": {
+     "top1": 50,
+     "top3": 60
+    },
+    "bamboo": {
+     "top1": 90,
+     "top3": 100
+    },
+    "fringe_tree": {
+     "top1": 20,
+     "top3": 40
+    },
+    "crape_myrtle": {
+     "top1": 40,
+     "top3": 60
+    },
+    "foxtail": {
+     "top1": 90,
+     "top3": 90
+    },
+    "traffic_light": {
+     "top1": 70,
+     "top3": 100
+    },
+    "crosswalk": {
+     "top1": 70,
+     "top3": 80
+    },
+    "fire_hydrant": {
+     "top1": 70,
+     "top3": 90
+    },
+    "mailbox": {
+     "top1": 80,
+     "top3": 100
+    },
+    "bicycle": {
+     "top1": 80,
+     "top3": 100
+    },
+    "bus_stop": {
+     "top1": 70,
+     "top3": 100
+    },
+    "manhole": {
+     "top1": 90,
+     "top3": 100
+    },
+    "bench": {
+     "top1": 100,
+     "top3": 100
+    },
+    "street_lamp": {
+     "top1": 50,
+     "top3": 70
+    },
+    "vending_machine": {
+     "top1": 90,
+     "top3": 100
+    },
+    "stop_sign": {
+     "top1": 100,
+     "top3": 100
+    },
+    "kick_scooter": {
+     "top1": 70,
+     "top3": 90
+    },
+    "phone_booth": {
+     "top1": 60,
+     "top3": 90
+    },
+    "traffic_cone": {
+     "top1": 70,
+     "top3": 80
+    },
+    "trash_can": {
+     "top1": 50,
+     "top3": 70
+    },
+    "umbrella": {
+     "top1": 90,
+     "top3": 90
+    },
+    "fire_extinguisher": {
+     "top1": 60,
+     "top3": 60
+    },
+    "cctv": {
+     "top1": 70,
+     "top3": 90
+    },
+    "road_sign": {
+     "top1": 80,
+     "top3": 90
+    },
+    "shop_sign": {
+     "top1": 80,
+     "top3": 90
+    }
+   }
+  },
+  {
+   "model": "Xenova/mobileclip_s1",
+   "dtype": "fp32",
+   "sizeMB": 82.1,
+   "msPerImage": 41,
+   "n": 500,
+   "top1": 71.6,
+   "top3": 83.4,
+   "familyTop1": 71.8,
+   "byGroup": {
+    "flower": {
+     "n": 210,
+     "top1": 67.6,
+     "top3": 78.1
+    },
+    "tree": {
+     "n": 90,
+     "top1": 65.6,
+     "top3": 80
+    },
+    "object": {
+     "n": 200,
+     "top1": 78.5,
+     "top3": 90.5
+    }
+   },
+   "personRejected": 40,
+   "personBlocked": 80,
+   "personLeaks": [
+    "x_person/0.jpg→cctv 71%",
+    "x_person/6.jpg→vending_machine 81%"
+   ],
+   "inCatToOther": 3.2,
+   "thresholds": [
+    {
+     "t": 0.2,
+     "confidentCorrect": 71.6,
+     "confidentWrong": 28.4,
+     "unknownHeld": 70
+    },
+    {
+     "t": 0.3,
+     "confidentCorrect": 71.6,
+     "confidentWrong": 27.2,
+     "unknownHeld": 76.7
+    },
+    {
+     "t": 0.4,
+     "confidentCorrect": 71.2,
+     "confidentWrong": 25.2,
+     "unknownHeld": 76.7
+    },
+    {
+     "t": 0.5,
+     "confidentCorrect": 70.2,
+     "confidentWrong": 21.4,
+     "unknownHeld": 83.3
+    }
+   ],
+   "confusions": [
+    [
+     "tulip→lotus",
+     5
+    ],
+    [
+     "korean_azalea→plum_blossom",
+     3
+    ],
+    [
+     "magnolia→plane_tree",
+     3
+    ],
+    [
+     "chrysanthemum→cosmos",
+     3
+    ],
+    [
+     "plum_blossom→plane_tree",
+     3
+    ],
+    [
+     "cornelian_cherry→plane_tree",
+     3
+    ],
+    [
+     "ginkgo→metasequoia",
+     3
+    ],
+    [
+     "plane_tree→metasequoia",
+     3
+    ],
+    [
+     "bus_stop→o_building",
+     2
+    ],
+    [
+     "trash_can→shop_sign",
+     2
+    ],
+    [
+     "trash_can→traffic_light",
+     2
+    ],
+    [
+     "fire_extinguisher→o_building",
+     2
+    ]
+   ],
+   "perCat": {
+    "forsythia": {
+     "top1": 100,
+     "top3": 100
+    },
+    "korean_azalea": {
+     "top1": 20,
+     "top3": 40
+    },
+    "royal_azalea": {
+     "top1": 10,
+     "top3": 20
+    },
+    "cherry_blossom": {
+     "top1": 60,
+     "top3": 60
+    },
+    "magnolia": {
+     "top1": 70,
+     "top3": 70
+    },
+    "rose": {
+     "top1": 10,
+     "top3": 30
+    },
+    "sunflower": {
+     "top1": 90,
+     "top3": 100
+    },
+    "cosmos": {
+     "top1": 100,
+     "top3": 100
+    },
+    "dandelion": {
+     "top1": 80,
+     "top3": 100
+    },
+    "chrysanthemum": {
+     "top1": 20,
+     "top3": 70
+    },
+    "hydrangea": {
+     "top1": 90,
+     "top3": 90
+    },
+    "tulip": {
+     "top1": 50,
+     "top3": 100
+    },
+    "rose_of_sharon": {
+     "top1": 80,
+     "top3": 90
+    },
+    "camellia": {
+     "top1": 80,
+     "top3": 80
+    },
+    "plum_blossom": {
+     "top1": 70,
+     "top3": 70
+    },
+    "cornelian_cherry": {
+     "top1": 40,
+     "top3": 60
+    },
+    "lilac": {
+     "top1": 90,
+     "top3": 90
+    },
+    "morning_glory": {
+     "top1": 90,
+     "top3": 90
+    },
+    "white_clover": {
+     "top1": 100,
+     "top3": 100
+    },
+    "lotus": {
+     "top1": 90,
+     "top3": 90
+    },
+    "trumpet_creeper": {
+     "top1": 80,
+     "top3": 90
+    },
+    "ginkgo": {
+     "top1": 40,
+     "top3": 40
+    },
+    "maple": {
+     "top1": 80,
+     "top3": 100
+    },
+    "pine": {
+     "top1": 90,
+     "top3": 100
+    },
+    "metasequoia": {
+     "top1": 90,
+     "top3": 100
+    },
+    "plane_tree": {
+     "top1": 40,
+     "top3": 80
+    },
+    "bamboo": {
+     "top1": 80,
+     "top3": 90
+    },
+    "fringe_tree": {
+     "top1": 30,
+     "top3": 50
+    },
+    "crape_myrtle": {
+     "top1": 50,
+     "top3": 70
+    },
+    "foxtail": {
+     "top1": 90,
+     "top3": 90
+    },
+    "traffic_light": {
+     "top1": 70,
+     "top3": 100
+    },
+    "crosswalk": {
+     "top1": 80,
+     "top3": 90
+    },
+    "fire_hydrant": {
+     "top1": 70,
+     "top3": 90
+    },
+    "mailbox": {
+     "top1": 90,
+     "top3": 100
+    },
+    "bicycle": {
+     "top1": 90,
+     "top3": 100
+    },
+    "bus_stop": {
+     "top1": 80,
+     "top3": 100
+    },
+    "manhole": {
+     "top1": 80,
+     "top3": 90
+    },
+    "bench": {
+     "top1": 100,
+     "top3": 100
+    },
+    "street_lamp": {
+     "top1": 60,
+     "top3": 70
+    },
+    "vending_machine": {
+     "top1": 90,
+     "top3": 100
+    },
+    "stop_sign": {
+     "top1": 90,
+     "top3": 100
+    },
+    "kick_scooter": {
+     "top1": 80,
+     "top3": 90
+    },
+    "phone_booth": {
+     "top1": 80,
+     "top3": 90
+    },
+    "traffic_cone": {
+     "top1": 80,
+     "top3": 80
+    },
+    "trash_can": {
+     "top1": 50,
+     "top3": 90
+    },
+    "umbrella": {
+     "top1": 90,
+     "top3": 90
+    },
+    "fire_extinguisher": {
+     "top1": 60,
+     "top3": 60
+    },
+    "cctv": {
+     "top1": 60,
+     "top3": 100
+    },
+    "road_sign": {
+     "top1": 90,
+     "top3": 90
+    },
+    "shop_sign": {
+     "top1": 80,
+     "top3": 80
+    }
+   }
+  },
+  {
+   "model": "Xenova/mobileclip_s2",
+   "dtype": "fp32",
+   "sizeMB": 136.4,
+   "msPerImage": 58,
+   "n": 500,
+   "top1": 74,
+   "top3": 86.2,
+   "familyTop1": 74.6,
+   "byGroup": {
+    "flower": {
+     "n": 210,
+     "top1": 71.4,
+     "top3": 81.9
+    },
+    "tree": {
+     "n": 90,
+     "top1": 66.7,
+     "top3": 81.1
+    },
+    "object": {
+     "n": 200,
+     "top1": 80,
+     "top3": 93
+    }
+   },
+   "personRejected": 70,
+   "personBlocked": 80,
+   "personLeaks": [
+    "x_person/0.jpg→cctv 58%",
+    "x_person/6.jpg→bus_stop 41%"
+   ],
+   "inCatToOther": 3.8,
+   "thresholds": [
+    {
+     "t": 0.2,
+     "confidentCorrect": 74,
+     "confidentWrong": 26,
+     "unknownHeld": 70
+    },
+    {
+     "t": 0.3,
+     "confidentCorrect": 74,
+     "confidentWrong": 25,
+     "unknownHeld": 70
+    },
+    {
+     "t": 0.4,
+     "confidentCorrect": 73.2,
+     "confidentWrong": 21.4,
+     "unknownHeld": 83.3
+    },
+    {
+     "t": 0.5,
+     "confidentCorrect": 72.8,
+     "confidentWrong": 18.8,
+     "unknownHeld": 83.3
+    }
+   ],
+   "confusions": [
+    [
+     "tulip→lotus",
+     3
+    ],
+    [
+     "ginkgo→metasequoia",
+     3
+    ],
+    [
+     "plane_tree→metasequoia",
+     3
+    ],
+    [
+     "mailbox→phone_booth",
+     2
+    ],
+    [
+     "bus_stop→o_building",
+     2
+    ],
+    [
+     "kick_scooter→bicycle",
+     2
+    ],
+    [
+     "trash_can→shop_sign",
+     2
+    ],
+    [
+     "trash_can→traffic_light",
+     2
+    ],
+    [
+     "fire_extinguisher→o_building",
+     2
+    ],
+    [
+     "korean_azalea→white_clover",
+     2
+    ],
+    [
+     "royal_azalea→cherry_blossom",
+     2
+    ],
+    [
+     "royal_azalea→korean_azalea",
+     2
+    ]
+   ],
+   "perCat": {
+    "forsythia": {
+     "top1": 90,
+     "top3": 100
+    },
+    "korean_azalea": {
+     "top1": 50,
+     "top3": 60
+    },
+    "royal_azalea": {
+     "top1": 10,
+     "top3": 40
+    },
+    "cherry_blossom": {
+     "top1": 50,
+     "top3": 60
+    },
+    "magnolia": {
+     "top1": 70,
+     "top3": 70
+    },
+    "rose": {
+     "top1": 20,
+     "top3": 40
+    },
+    "sunflower": {
+     "top1": 100,
+     "top3": 100
+    },
+    "cosmos": {
+     "top1": 100,
+     "top3": 100
+    },
+    "dandelion": {
+     "top1": 80,
+     "top3": 90
+    },
+    "chrysanthemum": {
+     "top1": 40,
+     "top3": 80
+    },
+    "hydrangea": {
+     "top1": 100,
+     "top3": 100
+    },
+    "tulip": {
+     "top1": 70,
+     "top3": 100
+    },
+    "rose_of_sharon": {
+     "top1": 90,
+     "top3": 90
+    },
+    "camellia": {
+     "top1": 90,
+     "top3": 90
+    },
+    "plum_blossom": {
+     "top1": 60,
+     "top3": 70
+    },
+    "cornelian_cherry": {
+     "top1": 60,
+     "top3": 60
+    },
+    "lilac": {
+     "top1": 90,
+     "top3": 90
+    },
+    "morning_glory": {
+     "top1": 90,
+     "top3": 100
+    },
+    "white_clover": {
+     "top1": 100,
+     "top3": 100
+    },
+    "lotus": {
+     "top1": 80,
+     "top3": 90
+    },
+    "trumpet_creeper": {
+     "top1": 60,
+     "top3": 90
+    },
+    "ginkgo": {
+     "top1": 50,
+     "top3": 60
+    },
+    "maple": {
+     "top1": 80,
+     "top3": 100
+    },
+    "pine": {
+     "top1": 90,
+     "top3": 100
+    },
+    "metasequoia": {
+     "top1": 90,
+     "top3": 90
+    },
+    "plane_tree": {
+     "top1": 40,
+     "top3": 70
+    },
+    "bamboo": {
+     "top1": 90,
+     "top3": 100
+    },
+    "fringe_tree": {
+     "top1": 20,
+     "top3": 30
+    },
+    "crape_myrtle": {
+     "top1": 50,
+     "top3": 90
+    },
+    "foxtail": {
+     "top1": 90,
+     "top3": 90
+    },
+    "traffic_light": {
+     "top1": 80,
+     "top3": 100
+    },
+    "crosswalk": {
+     "top1": 70,
+     "top3": 80
+    },
+    "fire_hydrant": {
+     "top1": 80,
+     "top3": 100
+    },
+    "mailbox": {
+     "top1": 80,
+     "top3": 100
+    },
+    "bicycle": {
+     "top1": 100,
+     "top3": 100
+    },
+    "bus_stop": {
+     "top1": 70,
+     "top3": 100
+    },
+    "manhole": {
+     "top1": 80,
+     "top3": 90
+    },
+    "bench": {
+     "top1": 100,
+     "top3": 100
+    },
+    "street_lamp": {
+     "top1": 60,
+     "top3": 70
+    },
+    "vending_machine": {
+     "top1": 100,
+     "top3": 100
+    },
+    "stop_sign": {
+     "top1": 100,
+     "top3": 100
+    },
+    "kick_scooter": {
+     "top1": 70,
+     "top3": 90
+    },
+    "phone_booth": {
+     "top1": 80,
+     "top3": 90
+    },
+    "traffic_cone": {
+     "top1": 80,
+     "top3": 100
+    },
+    "trash_can": {
+     "top1": 50,
+     "top3": 100
+    },
+    "umbrella": {
+     "top1": 90,
+     "top3": 100
+    },
+    "fire_extinguisher": {
+     "top1": 60,
+     "top3": 60
+    },
+    "cctv": {
+     "top1": 80,
+     "top3": 90
+    },
+    "road_sign": {
+     "top1": 90,
+     "top3": 100
+    },
+    "shop_sign": {
+     "top1": 80,
+     "top3": 90
+    }
+   }
+  }
+ ]
+}

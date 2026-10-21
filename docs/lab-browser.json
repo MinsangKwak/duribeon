@@ -1,0 +1,322 @@
+{
+ "date": "2026-10-21",
+ "browser": "headless chromium (CPU)",
+ "cold": {
+  "wallMs": 4526,
+  "loadMs": 3618,
+  "backend": "wasm",
+  "dtype": "fp16"
+ },
+ "warm": {
+  "wallMs": 2680,
+  "loadMs": 1755,
+  "backend": "wasm",
+  "dtype": "fp16"
+ },
+ "n": 50,
+ "medianMs": 361,
+ "top1": 80,
+ "errors": [],
+ "runs": [
+  {
+   "expect": "traffic_light",
+   "top": "street_lamp",
+   "kind": "guess",
+   "ms": 946
+  },
+  {
+   "expect": "crosswalk",
+   "top": "cctv",
+   "kind": "guess",
+   "ms": 487
+  },
+  {
+   "expect": "fire_hydrant",
+   "top": "fire_hydrant",
+   "kind": "guess",
+   "ms": 440
+  },
+  {
+   "expect": "mailbox",
+   "top": "mailbox",
+   "kind": "guess",
+   "ms": 400
+  },
+  {
+   "expect": "bicycle",
+   "top": "bicycle",
+   "kind": "guess",
+   "ms": 356
+  },
+  {
+   "expect": "bus_stop",
+   "top": "bus_stop",
+   "kind": "guess",
+   "ms": 361
+  },
+  {
+   "expect": "manhole",
+   "top": "manhole",
+   "kind": "guess",
+   "ms": 322
+  },
+  {
+   "expect": "bench",
+   "top": "bench",
+   "kind": "guess",
+   "ms": 335
+  },
+  {
+   "expect": "street_lamp",
+   "top": "street_lamp",
+   "kind": "guess",
+   "ms": 328
+  },
+  {
+   "expect": "vending_machine",
+   "top": "vending_machine",
+   "kind": "guess",
+   "ms": 318
+  },
+  {
+   "expect": "stop_sign",
+   "top": "stop_sign",
+   "kind": "guess",
+   "ms": 327
+  },
+  {
+   "expect": "kick_scooter",
+   "top": "kick_scooter",
+   "kind": "guess",
+   "ms": 324
+  },
+  {
+   "expect": "phone_booth",
+   "top": "phone_booth",
+   "kind": "guess",
+   "ms": 358
+  },
+  {
+   "expect": "traffic_cone",
+   "top": "traffic_cone",
+   "kind": "guess",
+   "ms": 326
+  },
+  {
+   "expect": "trash_can",
+   "top": "trash_can",
+   "kind": "guess",
+   "ms": 382
+  },
+  {
+   "expect": "umbrella",
+   "top": "umbrella",
+   "kind": "guess",
+   "ms": 349
+  },
+  {
+   "expect": "fire_extinguisher",
+   "top": "fire_extinguisher",
+   "kind": "guess",
+   "ms": 384
+  },
+  {
+   "expect": "cctv",
+   "top": "cctv",
+   "kind": "guess",
+   "ms": 354
+  },
+  {
+   "expect": "road_sign",
+   "top": "road_sign",
+   "kind": "guess",
+   "ms": 320
+  },
+  {
+   "expect": "shop_sign",
+   "top": "shop_sign",
+   "kind": "guess",
+   "ms": 404
+  },
+  {
+   "expect": "forsythia",
+   "top": "forsythia",
+   "kind": "guess",
+   "ms": 400
+  },
+  {
+   "expect": "korean_azalea",
+   "top": "korean_azalea",
+   "kind": "guess",
+   "ms": 344
+  },
+  {
+   "expect": "royal_azalea",
+   "top": "korean_azalea",
+   "kind": "guess",
+   "ms": 345
+  },
+  {
+   "expect": "cherry_blossom",
+   "top": "plum_blossom",
+   "kind": "guess",
+   "ms": 403
+  },
+  {
+   "expect": "magnolia",
+   "top": "magnolia",
+   "kind": "guess",
+   "ms": 338
+  },
+  {
+   "expect": "rose",
+   "top": "o_animal",
+   "kind": "unknown",
+   "ms": 371
+  },
+  {
+   "expect": "sunflower",
+   "top": "sunflower",
+   "kind": "guess",
+   "ms": 352
+  },
+  {
+   "expect": "cosmos",
+   "top": "cosmos",
+   "kind": "guess",
+   "ms": 315
+  },
+  {
+   "expect": "dandelion",
+   "top": "dandelion",
+   "kind": "guess",
+   "ms": 357
+  },
+  {
+   "expect": "chrysanthemum",
+   "top": "white_clover",
+   "kind": "guess",
+   "ms": 344
+  },
+  {
+   "expect": "hydrangea",
+   "top": "hydrangea",
+   "kind": "unknown",
+   "ms": 393
+  },
+  {
+   "expect": "tulip",
+   "top": "tulip",
+   "kind": "guess",
+   "ms": 376
+  },
+  {
+   "expect": "rose_of_sharon",
+   "top": "rose_of_sharon",
+   "kind": "guess",
+   "ms": 303
+  },
+  {
+   "expect": "camellia",
+   "top": "camellia",
+   "kind": "guess",
+   "ms": 417
+  },
+  {
+   "expect": "plum_blossom",
+   "top": "plum_blossom",
+   "kind": "guess",
+   "ms": 386
+  },
+  {
+   "expect": "cornelian_cherry",
+   "top": "cornelian_cherry",
+   "kind": "guess",
+   "ms": 323
+  },
+  {
+   "expect": "lilac",
+   "top": "lilac",
+   "kind": "guess",
+   "ms": 376
+  },
+  {
+   "expect": "morning_glory",
+   "top": "morning_glory",
+   "kind": "guess",
+   "ms": 334
+  },
+  {
+   "expect": "white_clover",
+   "top": "white_clover",
+   "kind": "guess",
+   "ms": 367
+  },
+  {
+   "expect": "lotus",
+   "top": "ginkgo",
+   "kind": "guess",
+   "ms": 404
+  },
+  {
+   "expect": "ginkgo",
+   "top": "ginkgo",
+   "kind": "guess",
+   "ms": 362
+  },
+  {
+   "expect": "maple",
+   "top": "maple",
+   "kind": "guess",
+   "ms": 447
+  },
+  {
+   "expect": "pine",
+   "top": "plane_tree",
+   "kind": "guess",
+   "ms": 328
+  },
+  {
+   "expect": "metasequoia",
+   "top": "metasequoia",
+   "kind": "guess",
+   "ms": 439
+  },
+  {
+   "expect": "plane_tree",
+   "top": "o_animal",
+   "kind": "unknown",
+   "ms": 405
+  },
+  {
+   "expect": "bamboo",
+   "top": "bamboo",
+   "kind": "guess",
+   "ms": 441
+  },
+  {
+   "expect": "fringe_tree",
+   "top": "fringe_tree",
+   "kind": "guess",
+   "ms": 324
+  },
+  {
+   "expect": "crape_myrtle",
+   "top": "crape_myrtle",
+   "kind": "guess",
+   "ms": 333
+  },
+  {
+   "expect": "foxtail",
+   "top": "fringe_tree",
+   "kind": "guess",
+   "ms": 361
+  },
+  {
+   "expect": "trumpet_creeper",
+   "top": "trumpet_creeper",
+   "kind": "guess",
+   "ms": 361
+  }
+ ]
+}

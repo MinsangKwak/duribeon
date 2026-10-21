@@ -11,9 +11,14 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc -b --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "labels": "node scripts/embed-labels.mjs",
+    "eval:fetch": "node scripts/fetch-eval.mjs",
+    "eval": "node scripts/eval.mjs",
+    "bench": "node scripts/bench-browser.mjs"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -21,6 +26,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "playwright-core": "^1.64.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.4",
     "vite-plugin-pwa": "^2.0.0",

@@ -1,0 +1,531 @@
+{
+ "templates": {
+  "flower": [
+   "a photo of {}.",
+   "a close-up photo of {}.",
+   "{} blooming on a walk."
+  ],
+  "tree": [
+   "a photo of {}.",
+   "a close-up photo of {}.",
+   "{} in a park."
+  ],
+  "object": [
+   "a photo of {}.",
+   "a photo of {} on a city street.",
+   "{} seen on a walk."
+  ],
+  "reject": [
+   "a photo of {}.",
+   "{}."
+  ],
+  "other": [
+   "a photo of {}.",
+   "{}."
+  ]
+ },
+ "categories": [
+  {
+   "id": "forsythia",
+   "ko": "개나리",
+   "group": "flower",
+   "en": "forsythia flowers",
+   "source": {
+    "inat": "Forsythia"
+   }
+  },
+  {
+   "id": "korean_azalea",
+   "ko": "진달래",
+   "group": "flower",
+   "en": "pink Korean azalea flowers",
+   "source": {
+    "inat": "Rhododendron mucronulatum"
+   }
+  },
+  {
+   "id": "royal_azalea",
+   "ko": "철쭉",
+   "group": "flower",
+   "en": "royal azalea flowers",
+   "source": {
+    "inat": "Rhododendron schlippenbachii"
+   }
+  },
+  {
+   "id": "cherry_blossom",
+   "ko": "벚꽃",
+   "group": "flower",
+   "en": "cherry blossoms",
+   "source": {
+    "inat": "Prunus serrulata"
+   }
+  },
+  {
+   "id": "magnolia",
+   "ko": "목련",
+   "group": "flower",
+   "en": "white magnolia flowers",
+   "source": {
+    "inat": "Magnolia denudata"
+   }
+  },
+  {
+   "id": "rose",
+   "ko": "장미",
+   "group": "flower",
+   "en": "rose flowers",
+   "source": {
+    "inat": "Rosa"
+   }
+  },
+  {
+   "id": "sunflower",
+   "ko": "해바라기",
+   "group": "flower",
+   "en": "a sunflower",
+   "source": {
+    "inat": "Helianthus annuus"
+   }
+  },
+  {
+   "id": "cosmos",
+   "ko": "코스모스",
+   "group": "flower",
+   "en": "cosmos flowers",
+   "source": {
+    "inat": "Cosmos bipinnatus"
+   }
+  },
+  {
+   "id": "dandelion",
+   "ko": "민들레",
+   "group": "flower",
+   "en": "a dandelion",
+   "source": {
+    "inat": "Taraxacum"
+   }
+  },
+  {
+   "id": "chrysanthemum",
+   "ko": "국화",
+   "group": "flower",
+   "en": "chrysanthemum flowers",
+   "source": {
+    "inat": "Chrysanthemum"
+   }
+  },
+  {
+   "id": "hydrangea",
+   "ko": "수국",
+   "group": "flower",
+   "en": "hydrangea flowers",
+   "source": {
+    "inat": "Hydrangea macrophylla"
+   }
+  },
+  {
+   "id": "tulip",
+   "ko": "튤립",
+   "group": "flower",
+   "en": "tulips",
+   "source": {
+    "inat": "Tulipa"
+   }
+  },
+  {
+   "id": "rose_of_sharon",
+   "ko": "무궁화",
+   "group": "flower",
+   "en": "rose of sharon hibiscus flowers",
+   "source": {
+    "inat": "Hibiscus syriacus"
+   }
+  },
+  {
+   "id": "camellia",
+   "ko": "동백",
+   "group": "flower",
+   "en": "red camellia flowers",
+   "source": {
+    "inat": "Camellia japonica"
+   }
+  },
+  {
+   "id": "plum_blossom",
+   "ko": "매화",
+   "group": "flower",
+   "en": "plum blossoms",
+   "source": {
+    "inat": "Prunus mume"
+   }
+  },
+  {
+   "id": "cornelian_cherry",
+   "ko": "산수유",
+   "group": "flower",
+   "en": "yellow cornelian cherry flowers",
+   "source": {
+    "inat": "Cornus officinalis"
+   }
+  },
+  {
+   "id": "lilac",
+   "ko": "라일락",
+   "group": "flower",
+   "en": "lilac flowers",
+   "source": {
+    "inat": "Syringa vulgaris"
+   }
+  },
+  {
+   "id": "morning_glory",
+   "ko": "나팔꽃",
+   "group": "flower",
+   "en": "morning glory flowers",
+   "source": {
+    "inat": "Ipomoea nil"
+   }
+  },
+  {
+   "id": "white_clover",
+   "ko": "토끼풀",
+   "group": "flower",
+   "en": "white clover",
+   "source": {
+    "inat": "Trifolium repens"
+   }
+  },
+  {
+   "id": "lotus",
+   "ko": "연꽃",
+   "group": "flower",
+   "en": "a lotus flower",
+   "source": {
+    "inat": "Nelumbo nucifera"
+   }
+  },
+  {
+   "id": "trumpet_creeper",
+   "ko": "능소화",
+   "group": "flower",
+   "en": "orange trumpet creeper flowers",
+   "source": {
+    "inat": "Campsis grandiflora"
+   }
+  },
+  {
+   "id": "ginkgo",
+   "ko": "은행나무",
+   "group": "tree",
+   "en": "ginkgo tree leaves",
+   "source": {
+    "inat": "Ginkgo biloba"
+   }
+  },
+  {
+   "id": "maple",
+   "ko": "단풍나무",
+   "group": "tree",
+   "en": "japanese maple leaves",
+   "source": {
+    "inat": "Acer palmatum"
+   }
+  },
+  {
+   "id": "pine",
+   "ko": "소나무",
+   "group": "tree",
+   "en": "a korean red pine tree",
+   "source": {
+    "inat": "Pinus densiflora"
+   }
+  },
+  {
+   "id": "metasequoia",
+   "ko": "메타세쿼이아",
+   "group": "tree",
+   "en": "a dawn redwood tree",
+   "source": {
+    "inat": "Metasequoia glyptostroboides"
+   }
+  },
+  {
+   "id": "plane_tree",
+   "ko": "플라타너스",
+   "group": "tree",
+   "en": "sycamore plane tree bark and leaves",
+   "source": {
+    "inat": "Platanus occidentalis"
+   }
+  },
+  {
+   "id": "bamboo",
+   "ko": "대나무",
+   "group": "tree",
+   "en": "bamboo",
+   "source": {
+    "inat": "Phyllostachys"
+   }
+  },
+  {
+   "id": "fringe_tree",
+   "ko": "이팝나무",
+   "group": "tree",
+   "en": "white fringe tree flowers",
+   "source": {
+    "inat": "Chionanthus retusus"
+   }
+  },
+  {
+   "id": "crape_myrtle",
+   "ko": "배롱나무",
+   "group": "tree",
+   "en": "crape myrtle flowers",
+   "source": {
+    "inat": "Lagerstroemia indica"
+   }
+  },
+  {
+   "id": "foxtail",
+   "ko": "강아지풀",
+   "group": "tree",
+   "en": "green foxtail grass",
+   "source": {
+    "inat": "Setaria viridis"
+   }
+  },
+  {
+   "id": "traffic_light",
+   "ko": "신호등",
+   "group": "object",
+   "en": "a traffic light",
+   "source": {
+    "openverse": "traffic light"
+   }
+  },
+  {
+   "id": "crosswalk",
+   "ko": "횡단보도",
+   "group": "object",
+   "en": "a zebra crosswalk",
+   "source": {
+    "openverse": "zebra crossing"
+   }
+  },
+  {
+   "id": "fire_hydrant",
+   "ko": "소화전",
+   "group": "object",
+   "en": "a fire hydrant",
+   "source": {
+    "openverse": "fire hydrant"
+   }
+  },
+  {
+   "id": "mailbox",
+   "ko": "우체통",
+   "group": "object",
+   "en": "a red post box",
+   "source": {
+    "openverse": "red post box"
+   }
+  },
+  {
+   "id": "bicycle",
+   "ko": "자전거",
+   "group": "object",
+   "en": "a bicycle",
+   "source": {
+    "openverse": "bicycle parked"
+   }
+  },
+  {
+   "id": "bus_stop",
+   "ko": "버스정류장",
+   "group": "object",
+   "en": "a bus stop shelter",
+   "source": {
+    "openverse": "bus stop shelter"
+   }
+  },
+  {
+   "id": "manhole",
+   "ko": "맨홀 뚜껑",
+   "group": "object",
+   "en": "a manhole cover",
+   "source": {
+    "openverse": "manhole cover"
+   }
+  },
+  {
+   "id": "bench",
+   "ko": "벤치",
+   "group": "object",
+   "en": "a park bench",
+   "source": {
+    "openverse": "park bench"
+   }
+  },
+  {
+   "id": "street_lamp",
+   "ko": "가로등",
+   "group": "object",
+   "en": "a street lamp",
+   "source": {
+    "openverse": "street lamp"
+   }
+  },
+  {
+   "id": "vending_machine",
+   "ko": "자판기",
+   "group": "object",
+   "en": "a vending machine",
+   "source": {
+    "openverse": "vending machine"
+   }
+  },
+  {
+   "id": "stop_sign",
+   "ko": "정지 표지판",
+   "group": "object",
+   "en": "a red octagonal stop sign",
+   "source": {
+    "openverse": "stop sign"
+   }
+  },
+  {
+   "id": "kick_scooter",
+   "ko": "킥보드",
+   "group": "object",
+   "en": "an electric kick scooter",
+   "source": {
+    "openverse": "electric scooter"
+   }
+  },
+  {
+   "id": "phone_booth",
+   "ko": "공중전화",
+   "group": "object",
+   "en": "a public phone booth",
+   "source": {
+    "openverse": "phone booth"
+   }
+  },
+  {
+   "id": "traffic_cone",
+   "ko": "라바콘",
+   "group": "object",
+   "en": "an orange traffic cone",
+   "source": {
+    "openverse": "traffic cone"
+   }
+  },
+  {
+   "id": "trash_can",
+   "ko": "쓰레기통",
+   "group": "object",
+   "en": "a public trash can",
+   "source": {
+    "openverse": "public trash can"
+   }
+  },
+  {
+   "id": "umbrella",
+   "ko": "우산",
+   "group": "object",
+   "en": "an umbrella",
+   "source": {
+    "openverse": "umbrella"
+   }
+  },
+  {
+   "id": "fire_extinguisher",
+   "ko": "소화기",
+   "group": "object",
+   "en": "a fire extinguisher",
+   "source": {
+    "openverse": "fire extinguisher"
+   }
+  },
+  {
+   "id": "cctv",
+   "ko": "방범 카메라",
+   "group": "object",
+   "en": "a CCTV security camera",
+   "source": {
+    "openverse": "cctv camera"
+   }
+  },
+  {
+   "id": "road_sign",
+   "ko": "도로 표지판",
+   "group": "object",
+   "en": "a road direction sign",
+   "source": {
+    "openverse": "road direction sign"
+   }
+  },
+  {
+   "id": "shop_sign",
+   "ko": "간판",
+   "group": "object",
+   "en": "a shop signboard",
+   "source": {
+    "openverse": "shop sign"
+   }
+  }
+ ],
+ "reject": [
+  {
+   "id": "person",
+   "ko": "사람",
+   "group": "reject",
+   "en": "a person"
+  },
+  {
+   "id": "face",
+   "ko": "얼굴",
+   "group": "reject",
+   "en": "a close-up of a human face"
+  }
+ ],
+ "other": [
+  {
+   "id": "o_animal",
+   "ko": "동물",
+   "group": "other",
+   "en": "an animal"
+  },
+  {
+   "id": "o_vehicle",
+   "ko": "탈것",
+   "group": "other",
+   "en": "a vehicle"
+  },
+  {
+   "id": "o_food",
+   "ko": "음식",
+   "group": "other",
+   "en": "food"
+  },
+  {
+   "id": "o_building",
+   "ko": "건물",
+   "group": "other",
+   "en": "a building"
+  },
+  {
+   "id": "o_indoor",
+   "ko": "실내",
+   "group": "other",
+   "en": "an indoor room"
+  },
+  {
+   "id": "o_screen",
+   "ko": "화면·글자",
+   "group": "other",
+   "en": "a screen or a printed document"
+  }
+ ]
+}

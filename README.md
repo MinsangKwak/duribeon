@@ -39,7 +39,22 @@ npm run dev       # http://127.0.0.1:5173
 npm run build     # 타입 검사 + 빌드
 ```
 
-카메라는 HTTPS나 `localhost`(`127.0.0.1`)에서만 열립니다. 휴대폰으로 시험할 때는 HTTPS 미리보기 주소를 사용하세요.
+카메라는 HTTPS나 `localhost`(`127.0.0.1`)에서만 열립니다. 휴대폰으로 시험할 때는 HTTPS 미리보기 주소를 사용하세요. 기술 검증 화면은 `/#/lab`입니다.
+
+### 판별 모델 평가
+
+결과와 해석은 [기술 검증 보고서](docs/lab-report.md)에 있습니다.
+
+```bash
+npm run eval:fetch               # 평가 사진 받기 (eval-data/, 저장소에 넣지 않음)
+npm run labels                   # 범주를 고친 뒤 브라우저용 임베딩 다시 만들기
+npm run eval                     # 모델별 정확도 → docs/lab-results.json
+npm run build && npm run bench   # 헤드리스 Chromium 시간 → docs/lab-browser.json
+```
+
+- `src/lab/categories.json`을 고치면 `npm run labels`를 꼭 다시 실행하세요. 테스트가 어긋남을 잡습니다.
+- `onnxruntime-node` 설치가 GPU용 추가 파일을 받다 실패하면 `ONNXRUNTIME_NODE_INSTALL=skip npm ci`로 건너뜁니다. 평가는 CPU로 돕니다.
+- `npm run bench`는 Chromium 경로를 `CHROMIUM` 환경 변수로 받습니다.
 
 ## 구조
 
