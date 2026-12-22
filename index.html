@@ -1,5 +1,6 @@
-<!doctype html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>월하검 · 열 번째 밤</title>
+<!doctype html><html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>월하검 · 열 번째 밤</title>
 <style>
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}
 body{margin:0;background:#08080e;color:#fff0d5;display:grid;place-items:center;height:100dvh;overflow:hidden;font-family:Batang,"Noto Serif CJK KR",serif}
 main{position:relative;width:min(100vw,177.777dvh);aspect-ratio:16/9;container-type:inline-size;overflow:hidden}
@@ -83,6 +84,20 @@ main{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min
 <section id="menu"></section><div id="tools"><button id="flip" aria-label="화면 방향 뒤집기"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6M21 13a9 9 0 0 1-16 5l-2-3m0 6v-6h6"/></svg></button><button id="audio" aria-label="소리 끄기"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="wave" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button><button id="pause" hidden aria-label="일시 정지">Ⅱ</button></div>
 <div id="pad" hidden><div id="stick" role="group" aria-label="이동 조이스틱, 위로 도약, 아래로 구르기"><span>도약</span><span>구르기</span><span>◀</span><span>▶</span><div id="knob"></div></div></div></main>
 <script>
+function preventZoom(event){
+ if(event.cancelable)event.preventDefault()
+}
+const zoomOpts={capture:true,passive:false}
+for(const name of ['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(name,preventZoom,zoomOpts)
+document.addEventListener('touchmove',event=>{
+ if(event.touches.length>1)preventZoom(event)
+},zoomOpts)
+document.addEventListener('wheel',event=>{
+ if(event.ctrlKey||event.metaKey)preventZoom(event)
+},zoomOpts)
+document.addEventListener('keydown',event=>{
+ if((event.ctrlKey||event.metaKey)&&['+','=','-','_','0'].includes(event.key))preventZoom(event)
+},zoomOpts)
 const $=s=>document.querySelector(s),cv=$('canvas'),bg=document.createElement('canvas'),menu=$('#menu'),pad=$('#pad'),pause=$('#pause')
 bg.width=1600;bg.height=900
 let c=bg.getContext('2d'),seed=415
