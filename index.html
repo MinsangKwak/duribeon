@@ -29,7 +29,7 @@ b{color:#ffb16c}
 #pad button:active,#tools button:hover{background:#ad342e}
 [hidden]{display:none!important}
 @media(pointer:fine){#pad{display:none}}
-@media(orientation:portrait){body:after{content:'가로로 돌리면 더 크게 플레이할 수 있습니다.';position:absolute;bottom:12%;font:13px system-ui}}
+
  
 .select nav button{width:39cqw;height:auto;min-height:4.5cqw;padding:.4cqw}
 .select nav:not(:hover) button:first-child:before,.select nav:not(:hover) button:first-child:after{display:none}
@@ -44,10 +44,44 @@ em{display:block;font:1.18cqw/1.8 system-ui;letter-spacing:.025em;color:#ffdebf}
 #pad button:nth-child(3){margin-left:0}
 #pad button:nth-child(6){margin-left:auto}
 @media(pointer:coarse){#pad button{font-size:1.85cqw}}
+body{display:block}
+main{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.777vh);width:min(100vw,177.777dvh)}
+#flip{display:none!important}
+#pad{inset:0;pointer-events:none;padding:0;display:none}
+#pad button,#stick{position:absolute;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+#pad button{width:8cqw;height:8cqw;font-size:1.78cqw;bottom:1.1cqw;border-color:#ffedbf85;background:#0c0914cf;box-shadow:inset 0 0 0 .36cqw #ffffff0d}
+#pad button.held{background:#aa302b;transform:scale(.92)}
+#pad [data-key=j]{right:1.7cqw;width:10cqw;height:10cqw;background:#9b2725e0}
+#pad [data-key=k]{right:12.7cqw;border-color:#ffcf84;width:9cqw;height:9cqw}
+#pad [data-key=l]{right:22.8cqw}
+#pad [data-key=f]{right:32cqw}
+#pad [data-key=q]{right:41.2cqw;color:#aeeaff;border-color:#8cd8ed}
+#pad [data-key=w]{right:50.4cqw}
+#pad [data-key=e]{right:59.6cqw}
+#pad [data-key=r]{right:68.8cqw}
+#stick{bottom:1.3cqw;left:2cqw;width:17cqw;height:17cqw;border-radius:50%;background:radial-gradient(#100c17d9,#0d07126b);border:1px solid #fdd1a475;box-shadow:inset 0 0 0 .65cqw #ffffff09;color:#ffeacf;font:1.4cqw system-ui}
+#stick span,#knob{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+#stick span:first-child{top:12%}#stick span:nth-child(2){top:88%}#stick span:nth-child(3){left:11%}#stick span:nth-child(4){left:89%}
+#knob{width:43%;height:43%;border-radius:50%;border:1px solid #ffdcaa;background:radial-gradient(circle at 40% 27%,#b94b37,#5c1822 70%);box-shadow:0 2px 8px #0009,inset 0 0 0 .4cqw #451319}
+.touch #pad{display:block}
+.touch #flip{display:grid!important;position:absolute;right:0;top:5.5cqw}
+.touch #tools button{width:5cqw;height:5cqw}
+.touch nav button{height:4.35cqw;font-size:2cqw}
+.touch .home nav{bottom:.5cqw}
+.touch .home{padding-top:6cqw!important}
+.touch .home p{margin:.1cqw}
+.touch .home nav button{height:4.05cqw}
+.touch .select nav button{height:auto;min-height:5cqw}
+.touch .select em{font-size:1.45cqw}
+.touch .select p,.touch .help p{font-size:1.65cqw}
+.touch .home small{font-size:1.4cqw}
+@media(orientation:portrait){
+.touch main{width:min(100vh,177.777vw);width:min(100dvh,177.777vw)}
+}
 </style>
 <main><canvas width="1600" height="900" aria-label="월하검 결투장"></canvas>
-<section id="menu"></section><div id="tools"><button id="audio" aria-label="소리 끄기"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="wave" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button><button id="pause" hidden aria-label="일시 정지">Ⅱ</button></div>
-<div id="pad" hidden></div></main>
+<section id="menu"></section><div id="tools"><button id="flip" aria-label="화면 방향 뒤집기"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6M21 13a9 9 0 0 1-16 5l-2-3m0 6v-6h6"/></svg></button><button id="audio" aria-label="소리 끄기"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="wave" d="M15 8Q19 12 15 16M18 5Q25 12 18 19"/></svg></button><button id="pause" hidden aria-label="일시 정지">Ⅱ</button></div>
+<div id="pad" hidden><div id="stick" role="group" aria-label="이동 조이스틱, 위로 도약, 아래로 구르기"><span>도약</span><span>구르기</span><span>◀</span><span>▶</span><div id="knob"></div></div></div></main>
 <script>
 const $=s=>document.querySelector(s),cv=$('canvas'),bg=document.createElement('canvas'),menu=$('#menu'),pad=$('#pad'),pause=$('#pause')
 bg.width=1600;bg.height=900
@@ -135,7 +169,7 @@ function tone(f,d=.17,to=f,v=.06,type='sine'){
 }
 function unlock(){try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch{}}
 function panel(m,title,sub,body,actions){
- mode=m;keys={};menu.className=m;menu.hidden=m==='fight';pad.hidden=pause.hidden=!menu.hidden
+ mode=m;clearControls();menu.className=m;menu.hidden=m==='fight';pad.hidden=pause.hidden=!menu.hidden
  if(menu.hidden)return
  menu.innerHTML='<h1>'+title+'</h1><small>'+sub+'</small><p>'+body+'</p><nav></nav>'
  for(let [label,fn] of actions){let b=document.createElement('button');b.innerHTML=label;b.onclick=()=>{unlock();tone(293,.36,146);fn()};$('nav').append(b)}
@@ -171,7 +205,7 @@ function setup(){
  p={x:352,h:hp,max:hp,face:1,a:'idle',t:0,mp:run.levels[2]===3?100:0,pot:2+(run.levels[1]>=2),step:0,y:0,vy:0}
  let max=130+stage*35+(stage===9?90:0)
  e={...p,x:1248,h:max,max,face:-1,t:.4,n:0}
- fx=[];shots=[];ghosts=[];trail=[];queue='';beat=note=combo=chain=delay=slow=fallen=freeze=shake=ttl=0;phase=1;show=0;clock=0
+ fx=[];shots=[];ghosts=[];trail=[];queue=[];beat=note=combo=chain=delay=slow=fallen=freeze=shake=ttl=0;phase=1;show=0;clock=0
 }
 function home(){
  stage=0;practice=false;run=fresh();setup()
@@ -192,12 +226,12 @@ function forge(){
  panel('select','비전 전수','NIGHT '+String(stage+1).padStart(2,'0')+'  /  10',names[stage]+' 격파　·　다음 상대는 '+names[stage+1]+'입니다.<br>승리 무기 '+weapons[run.weapon]+' +'+run.forge[run.weapon]+' 강화 완료 (단계당 피해 +4%)<br>다음 비전을 한 가지 선택하세요.',opts)
 }
 function guide(back){
- panel('help','검술 두루마리','CONTROLS','<b>A D / ← →</b>　이동　　 <b>W / ↑</b>　도약　　 <b>Space / L</b>　구르기<br><b>J / 좌클릭</b>　연속 베기 · 공중에서 내려베기　　 <b>F</b>　강공격<br><b>K / 우클릭</b>　받아치기　　 <b>R</b>　환도 → 장창 → 대검<br><b>E</b>　회복　　 <b>Q</b>　월광참　　 <b>Esc</b>　멈춤 · 수련 종료　　 <b>M</b>　음악<br><br>칼끝에 <b>금빛 섬광</b>이 보이면 받아치고 강공격으로 반격하세요.<br><b>붉은 十</b>은 굴러서 피하고 <b>검기</b>는 뛰어넘거나 닿기 직전에 받아치세요.<br>적 체력이 절반이 되면 공격이 빨라집니다. 기운 100에 월광참을 쓸 수 있습니다.',[['돌아가기',back]])
+ panel('help','검술 두루마리','CONTROLS','<b>A D / ← →</b>　이동　　 <b>W / ↑</b>　도약　　 <b>S / ↓ / Space / L</b>　구르기<br><b>J / 좌클릭</b>　연속 베기 · 공중에서 내려베기　　 <b>F</b>　강공격<br><b>K / 우클릭</b>　받아치기　　 <b>R</b>　환도 → 장창 → 대검<br><b>E</b>　회복　　 <b>Q</b>　월광참　　 <b>Esc</b>　멈춤 · 수련 종료　　 <b>M</b>　음악<br><br>칼끝에 <b>금빛 섬광</b>이 보이면 받아치고 강공격으로 반격하세요.<br><b>붉은 十</b>은 굴러서 피하고 <b>검기</b>는 뛰어넘거나 닿기 직전에 받아치세요.<br>적 체력이 절반이 되면 공격이 빨라집니다. 기운 100에 월광참을 쓸 수 있습니다.',[['돌아가기',back]])
 }
 function resume(){panel('fight')}
 function start(s,train=false){
  stage=s;practice=train;if(train)run=fresh();setup();count=run.parry;resume()
- if(train)say('섬광에 맞춰 K　·　Esc로 종료',2)
+ if(train)say(touch?'섬광에 맞춰 받기　·　Ⅱ로 종료':'섬광에 맞춰 K　·　Esc로 종료',2)
  else {save();show=2.65;tone(98,1.8,49,.19,'triangle')}
 }
 function stop(){if(fallen)return;panel('pause',practice?'수련 중':'일시 정지',roster[stage][1],traits[run.trait]+'　·　'+arts.map((a,i)=>a[0]+' '+run.levels[i]).join('　')+'<br>'+(practice?'체력이 줄지 않습니다.':storeOK?'현재 결투 시작 지점에서 이어할 수 있습니다.':'이 창에서만 이어할 수 있습니다.'),[['계속하기',resume],['조작법',()=>guide(stop)],['음악 '+(music?'끄기':'켜기'),()=>{music=!music;stop()}],['처음으로',home]])}
@@ -212,13 +246,73 @@ function tune(dt){
  if(n%2===0||n%7===0){let v=f*2**(scale[i]/12);tone(v,.79,v*.999,.046,'triangle');tone(v*2,.26,v*2,.018)}
 }
 function charge(n){p.mp=Math.min(100,p.mp+Math.round(n*(run.levels[2]>=2?1.5:1)))}
-function input(k){
+const main=$('main'),stick=$('#stick'),knob=$('#knob'),touch=navigator.maxTouchPoints>0||matchMedia('(any-pointer:coarse)').matches
+document.body.classList.toggle('touch',touch)
+let pid=null,axis=0,vertical=0,reverse=false,angle=0,held=new Set(),tap=0,tapTime=0
+function center(){
+ pid=null;axis=vertical=0;knob.style.transform=''
+}
+function clearControls(){
+ center();keys={};held.clear();queue=[];tapTime=0
+ pad.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))
+}
+function orient(){
+ let next=(touch&&matchMedia('(orientation:portrait)').matches?90:0)+(reverse?180:0)
+ if(angle!==next)clearControls()
+ angle=next
+ main.style.transform='translate(-50%,-50%) rotate('+angle+'deg)'
+}
+orient()
+addEventListener('resize',orient)
+matchMedia('(orientation:portrait)').addEventListener('change',orient)
+$('#flip').onclick=()=>{reverse=!reverse;orient()}
+function motion(){
+ return axis||(+!!keys.d-!!keys.a)||(tapTime>0?tap:0)
+}
+function moveStick(v){
+ if(v.pointerId!==pid)return
+ const r=stick.getBoundingClientRect(),a=angle*pi/180,dx=(v.clientX-r.left-r.width/2)/(r.width*.5),dy=(v.clientY-r.top-r.height/2)/(r.height*.5)
+ let x=dx*cos(a)+dy*sin(a),y=dy*cos(a)-dx*sin(a),len=Math.max(1,Math.hypot(x,y))
+ x/=len;y/=len
+ knob.style.transform='translate(-50%,-50%) translate('+x*67+'%,'+y*67+'%)'
+ let dir=Math.abs(x)>.23?Math.sign(x):0
+ if(dir&&dir!==axis){tap=dir;tapTime=.055;if(show>0)show=0}
+ if(!dir&&axis)tapTime=0
+ axis=dir
+ if(Math.abs(y)<.38)vertical=0
+ if(Math.abs(y)>.68&&Math.sign(y)!==vertical){vertical=Math.sign(y);input(y<0?'w':'l')}
+}
+stick.onpointerdown=v=>{if(pid!==null)return;pid=v.pointerId;stick.setPointerCapture(pid);moveStick(v)}
+stick.onpointermove=moveStick
+stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=v=>{if(pid===v.pointerId)center()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearControls();if(mode==='fight')stop()}})
+function ready(k){
+ if(k==='w'&&p.y>0)return false
+ return p.a==='idle'||(['k','l'].includes(k)&&(p.a==='rest'||p.a==='swing'&&p.t<.115))||k==='w'&&p.a==='rest'
+}
+function buffer(k){
+ if(k==='k'||k==='l'){
+ queue=queue.filter(item=>!['j','f','k','l'].includes(item.k))
+ queue.unshift({k,until:clock+.42,dir:motion()})
+ }else if(queue.length<3){
+ let end=queue.length?queue[queue.length-1].until:0
+ queue.push({k,until:Math.max(clock+.56,end+.37),dir:motion()})
+ }
+ queue.length=Math.min(3,queue.length)
+}
+function flush(){
+ queue=queue.filter(item=>item.until>=clock)
+ if(queue.length&&ready(queue[0].k)){
+ let item=queue.shift();input(item.k,true,item.dir)
+ }
+}
+function input(k,queued=false,dir=0){
  if(k==='m'){music=!music;return}
  if(mode!=='fight'||fallen)return
- if(show>0){show=0;return}
- if(p.a!=='idle'&&!(p.a==='rest'&&['k','l'].includes(k))){
- if(['j','k','l','f','q'].includes(k)){queue=k;delay=.19}return
- }
+ if(show>0)show=0
+ if(k==='a'||k==='d'){tap=k==='d'?1:-1;tapTime=.06;return}
+ if(!queued&&(!ready(k)||queue.length&&!['k','l'].includes(k))){buffer(k);return}
+ if(!queued&&['k','l'].includes(k))queue=[]
  let w=run.weapon
  if(k==='r'){run.weapon=(w+1)%3;say(weapons[run.weapon]);tone(550,.25,990);combo=0;if(!practice)save()}
  if(k==='w'&&!p.y){p.vy=885;p.y=1;tone(125,.22,315)}
@@ -227,7 +321,7 @@ function input(k){
  chain=.97;act(p,k==='j'?'cut':'heavy',(k==='j'?[.082,.126,.2]:[.32,.38,.49])[w]);p.x+=p.face*(combo===3?55:19);tone(270,.14,50)
  }
  if(k==='k'){act(p,'guard',run.levels[2]?.4:.31);tone(740,.13,430)}
- if(k==='l'){act(p,'roll',.38);p.dir=(+!!keys.d-!!keys.a)||p.face;tone(135,.3,30);if(run.trait===2)charge(8)}
+ if(k==='l'){act(p,'roll',.38);p.dir=motion()||dir||p.face;tone(135,.3,30);if(run.trait===2)charge(8)}
  if(k==='e'&&p.pot&&p.h<p.max){act(p,'heal',.52);tone(350,.6,690)}
  if(k==='q'){if(p.mp<100)return say('기운이 부족합니다');p.mp=0;act(p,'moon',.18);tone(180,.6,1200)}
 }
@@ -242,7 +336,7 @@ function finish(){
 function hurt(n,reason,dir){
  if(['hurt','roll','moon'].includes(p.a)||p.last==='moon'&&p.a==='swing')return
  if(!practice)p.h=Math.max(0,p.h-n)
- p.reason=reason;spark(p.x,596-p.y,'#ff3939');p.x+=dir*68;act(p,'hurt',.35)
+ queue=[];p.reason=reason;spark(p.x,596-p.y,'#ff3939');p.x+=dir*68;act(p,'hurt',.35)
  if(practice)say('다시 도전　·　섬광과 동시에 K',1.3)
 }
 function parry(){
@@ -257,7 +351,7 @@ function tick(dt){
  if(freeze>0){freeze-=dt;return}
  if(slow>0){slow-=dt;dt*=.34}
  clock+=dt;ttl-=dt;chain-=dt;delay-=dt;shake=Math.max(0,shake-dt*50)
- if(delay>0&&p.a==='idle'){let k=queue;delay=0;input(k)}
+ flush()
  for(let z of fx){z.x+=z.u*dt;z.y+=z.v*dt;z.v+=1200*dt;z.t-=dt}
  fx=fx.filter(z=>z.t>0)
  for(let z of ghosts)z.t-=dt
@@ -269,7 +363,7 @@ function tick(dt){
  if(!['warn','swing'].includes(e.a))e.face=e.x>=p.x?-1:1
  p.walk=0;e.walk=0
  if(p.a==='idle'||p.y>0&&p.a!=='roll'){
- let d=+!!keys.d-!!keys.a;p.x+=d*dt*(run.trait===2?536:425);p.walk=d
+ let d=motion();p.x+=d*dt*(run.trait===2?536:425);p.walk=d
  }else if(p.a==='roll')p.x+=p.dir*dt*825
  if(p.t<=0&&p.a!=='idle'){
  let a=p.a
@@ -285,7 +379,7 @@ function tick(dt){
  spark(e.x,585,moon?'#aefaff':'#ff9954');e.x+=p.face*18
  if(moon){act(e,'stun',.84);say('월 광 참');shots=[];slow=.24}
  if(phase===1&&!e.h)e.h=1; if(!e.h){fallen=1.32;cutX=e.x;finDir=p.face;tone(175,1.4,30,.21,'triangle');return}
- if(phase===1&&e.h<=e.max*.5){
+ if(phase===1&&e.h<=e.max*.5){queue=[];
  phase=2;show=1.42;shots=[];act(e,'idle',.35);act(p,'idle',0);p.y=0;e.n=0;beat=0;tone(89,1.3,34,.17,'triangle');return
  }
  }
@@ -322,7 +416,7 @@ function tick(dt){
  }
  }
  shots=shots.filter(z=>!z.dead&&z.x>0&&z.x<1600)
- clamp(p);clamp(e)
+ tapTime-=dt;clamp(p);clamp(e)
  if(p.a!=='roll'&&distance()<102){let d=e.x>=p.x?1:-1;p.x=e.x-d*102;clamp(p);e.x=p.x+d*102;clamp(e)}
  if(!p.h)finish()
 }
@@ -331,21 +425,23 @@ pause.onclick=stop
 $('#audio').onclick=()=>{unlock();sound=!sound;$('#audio').ariaLabel=sound?'소리 끄기':'소리 켜기';$('#wave').setAttribute('d',sound?'M15 8Q19 12 15 16M18 5Q25 12 18 19':'M16 9L22 15M22 9L16 15');tone(440)}
 function say(s,t=.65){msg=s;ttl=t}
 function act(o,a,t){o.a=a;o.t=o.d=t}
-let map={KeyR:'r',KeyW:'w',ArrowUp:'w',KeyM:'m',KeyA:'a',KeyD:'d',ArrowLeft:'a',ArrowRight:'d',KeyJ:'j',KeyK:'k',KeyL:'l',Space:'l',KeyE:'e',KeyF:'f',KeyQ:'q'}
+let map={KeyS:'l',ArrowDown:'l',KeyR:'r',KeyW:'w',ArrowUp:'w',KeyM:'m',KeyA:'a',KeyD:'d',ArrowLeft:'a',ArrowRight:'d',KeyJ:'j',KeyK:'k',KeyL:'l',Space:'l',KeyE:'e',KeyF:'f',KeyQ:'q'}
 onkeydown=v=>{
  if(v.repeat)return
  if(v.code==='Escape'){if(mode==='fight')stop();else if(mode==='pause')resume();else if(mode==='help')$('nav button').click();return}
  if(mode!=='fight'){if(v.code==='Enter'&&document.activeElement===document.body)$('nav button').click();return}
- let k=map[v.code];if(k){v.preventDefault();keys[k]=true;input(k)}
+ let k=map[v.code];if(k){v.preventDefault();held.add(v.code);keys[k]=true;input(k)}
 }
-onkeyup=v=>keys[map[v.code]]=false
-onblur=()=>{if(mode==='fight')stop()}
+onkeyup=v=>{held.delete(v.code);keys[map[v.code]]=[...held].some(code=>map[code]===map[v.code])}
+onblur=()=>{clearControls();if(mode==='fight')stop()}
 cv.oncontextmenu=v=>v.preventDefault()
 cv.onpointerdown=v=>{if(v.pointerType==='mouse')input(v.button===2?'k':'j')}
-for(let [k,name] of Object.entries({a:'◀',d:'▶',w:'도약',r:'무기',e:'회복',q:'월광참',f:'강베기',l:'구르기',k:'받기',j:'베기'})){
+for(let [k,name] of Object.entries({w:'도약',r:'무기',e:'회복',q:'월광참',f:'강베기',l:'구르기',k:'받기',j:'베기'})){
  let b=document.createElement('button');b.textContent=name;pad.append(b)
- b.onpointerdown=v=>{b.setPointerCapture(v.pointerId);keys[k]=true;input(k)}
- b.onlostpointercapture=()=>keys[k]=false
+ b.dataset.key=k
+ b.onpointerdown=v=>{v.preventDefault();b.setPointerCapture(v.pointerId);b.classList.add('held');input(k)}
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>b.classList.remove('held')
+ b.onclick=v=>{if(v.detail===0)input(k)}
 }
 function spark(x,y,f,n=32){
  for(let i=0;i<n;i++){let a=Math.random()*7,r=Math.random()*730;fx.push({x,y,f,u:cos(a)*r,v:sin(a)*r,t:Math.random()*.34+.09})}
@@ -492,7 +588,7 @@ function hud(){
  label(practice?'받아치기 연습':roster[stage][1]+'　·　'+(phase===1?'Ⅰ':'Ⅱ'),1390,147,24,'#ffdfc0','right')
  if(ttl>0){rect('#150914aa',504,184,592,64);label(msg,800,228,30)}
  if(chain>0&&combo>1)label(combo+' 연격',800,302,33)
- if(!matchMedia('(pointer:coarse)').matches) label('A D  이동　 W  도약　 J  연격　 K  받아치기　 F  강공격　 Space  구르기　 R  무기　 E  회복　 Q  월광참',800,839,23,'#ead6c2')
+ if(!touch) label('A D  이동　 W  도약　 J  연격　 K  받아치기　 F  강공격　 Space  구르기　 R  무기　 E  회복　 Q  월광참',800,839,23,'#ead6c2')
 }
 function cine(){
  rect('#07060bdd',0,0,1600,116);rect('#07060bdd',0,778,1600,130)
@@ -501,7 +597,7 @@ function cine(){
  label('第 '+String(stage+1).padStart(2,'0')+' 夜     ──     '+roster[stage][1],800,238,28,'#ffdbaf')
  label(names[stage],800,342,78)
  label('“ '+roster[stage][5]+' ”',800,414,31)
- label('아무 조작 키로 건너뛰기',800,849,23)
+ label(touch?'조이스틱을 움직이거나 버튼을 누르세요':'아무 조작 키로 건너뛰기',800,849,23)
  }else{
  label('Ⅱ',800,238,45,colors[stage]);label('봉 인 해 제',800,329,65)
  label('공격 속도 증가  ·  새로운 연속기',800,394,27)
